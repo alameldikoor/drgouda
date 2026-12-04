@@ -43,7 +43,7 @@ function chrome(){
  const cur=p==='home'?'home':(p==='list'?(location.hash==='#search'?'search':'lib'):(p==='about'?'more':''));
  const t=document.body.dataset.title||'DrGouda';
  const back=(p==='series'||p==='lesson')?`<a class="back" href="javascript:history.back()" aria-label="رجوع">${ICON.back}</a>`:'';
- const hd=`<header class="top"><div class="bar"><button class="menu" id="mb" aria-label="القائمة">${ICON.menu}</button><span class="ttl">${E(t)}</span>${back}<button class="menu tgl" id="tb" aria-label="الوضع الليلي">${curTheme()==='dark'?ICON.sun:ICON.moon}</button></div></header>
+ const hd=`<header class="top"><div class="bar"><button class="menu" id="mb" aria-label="القائمة">${ICON.menu}</button><img class="logo" src="icon-192.png" alt="" width="26" height="26"><span class="ttl">${E(t)}</span>${back}<button class="menu tgl" id="tb" aria-label="الوضع الليلي">${curTheme()==='dark'?ICON.sun:ICON.moon}</button></div></header>
  <div class="menu-panel" id="mp"><div class="sheet"><h3>DrGouda</h3>
  <a class="item" href="index.html">${ICON.home} الرئيسية</a>
  <a class="item" href="series-list.html">${ICON.lib} كل السلاسل</a>
@@ -52,7 +52,6 @@ function chrome(){
  <a class="item" href="about.html">${ICON.more} عن الموقع والتثبيت</a>
  <button class="item" id="mdark" style="width:100%;background:none;border:0;border-bottom:1px solid var(--line);font:inherit;color:inherit;text-align:start;cursor:pointer">${curTheme()==='dark'?ICON.sun:ICON.moon} ${curTheme()==='dark'?'الوضع النهاري':'الوضع الليلي'}</button>
  <div class="acc">حسابات الدكتور الرسمية (خارج الموقع):<br><a href="https://youtube.com/@drmohamadgoda" target="_blank" rel="noopener">يوتيوب</a> · <a href="https://drmohamadgoda.sarhne.com" target="_blank" rel="noopener">صراحة</a> · <a href="https://t.me/DrMohamadGoda" target="_blank" rel="noopener">تليجرام</a> · <a href="https://www.facebook.com/DrMohamadGodaOfficialPage/storefront?entry=pinned_comment" target="_blank" rel="noopener">فيسبوك</a> · <a href="https://on.soundcloud.com/IGvdOEbmjdL87Dgc7v" target="_blank" rel="noopener">ساوند كلاود</a></div>
- <div class="acc">موقع غير رسمي، غير تابع للدكتور أو لقناته أو لموقع الطريق إلى الله.</div>
  </div></div>`;
  const tb=`<nav class="tabbar">${TABS.map(([h,l,ic,k])=>`<a href="${h}" class="${cur===k?'on':''}">${ICON[ic]}<span>${l}</span></a>`).join('')}</nav>`;
  document.body.insertAdjacentHTML('afterbegin',hd);
@@ -63,7 +62,7 @@ function chrome(){
  const mdBtn=document.getElementById('mdark');if(mdBtn)mdBtn.addEventListener('click',flip);
  document.getElementById('mp').addEventListener('click',e=>{if(e.target.id==='mp')e.target.classList.remove('on')});
 }
-function foot(){return `<div class="wrap"><p class="footnote">موقع غير رسمي لتجميع الدروس، غير تابع للدكتور محمد جودة أو قناته أو موقع الطريق إلى الله.<br>كل المواد من يوتيوب وموقع الطريق إلى الله، ولأصحابها كل الحقوق. <a href="about.html" style="color:var(--navy);font-weight:700">تفاصيل</a></p></div>`}
+function foot(){return `<div class="wrap"><p class="footnote">موقع غير رسمي لتجميع دروس الدكتور محمد جودة</p></div>`}
 function card(s){const v=s.lessons.length?s.lessons[0].v:'';const d=s.lessons.length?durOf(v):'';
  return `<a class="sc" href="series.html?s=${s.id}"><div class="thumb">${thumb(v)}<span class="tag">${E(s.cat)}</span>${d?`<span class="dur">${d}</span>`:''}</div><div class="body"><b>${E(s.title)}</b><small>${cnt(s)}</small></div></a>`}
 function vcard(s,i){const l=s.lessons[i||0];const v=l?l.v:'';const d=durOf(v);
@@ -73,6 +72,7 @@ function auList(s){return `<div class="card list" id="audio">`+s.au.map((a,i)=>`
 function rowsHTML(s,a,b){return s.lessons.slice(a,b).map((l,k)=>`<a href="lesson.html?s=${s.id}&n=${a+k+1}"><span class="num">${a+k+1}</span><span><b>${E(l.t)}</b>${l.d?`<br><small class="mut">${l.d}</small>`:''}</span>${durOf(l.v)?`<small class="mut" style="direction:ltr;margin-inline-start:auto">${durOf(l.v)}</small>`:''}</a>`).join('')}
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 document.addEventListener('DOMContentLoaded',()=>{
+ if(!document.querySelector('link[rel=icon]')){const f=document.createElement('link');f.rel='icon';f.type='image/png';f.href='icon-192.png';document.head.appendChild(f);const a=document.createElement('link');a.rel='apple-touch-icon';a.href='icon-192.png';document.head.appendChild(a);}
  if(!document.querySelector('link[rel=manifest]')){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l);}
  chrome();
  const p=document.body.dataset.page;
