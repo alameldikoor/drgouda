@@ -1,4 +1,4 @@
-:root{--navy:#1f3a9a;--navy-d:#16296e;--navy-l:#e8ecfa;--gold:#c9a24b;--bg:#f6f4ee;--card:#fff;--ink:#16202e;--mut:#6b7280;--line:#e9e5da}
+:root{--navy:#0a1850;--navy-d:#06103a;--navy-l:#e8ecfa;--gold:#c9a24b;--bg:#f6f4ee;--card:#fff;--ink:#16202e;--mut:#6b7280;--line:#e9e5da}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;
@@ -124,7 +124,7 @@ header.top .back ~ .tgl{inset-inline-end:56px!important}
 /* dark */
 [data-theme=dark]{--bg:#0b1020;--card:#151b2e;--ink:#eef1f8;--mut:#9aa4bd;--line:#252c42;--navy:#3b5bd6;--navy-l:#1c2542;--gold:#d9b25f}
 [data-theme=dark] body{background-image:radial-gradient(#1b2238 1px,transparent 1px)}
-[data-theme=dark] header.top{background:#0f1730}
+[data-theme=dark] header.top{background:#060d2e}
 [data-theme=dark] .tabbar{background:rgba(21,27,46,.94)}
 [data-theme=dark] .menu-panel .sheet{background:#151b2e}
 [data-theme=dark] .pill,[data-theme=dark] .searchbar input,[data-theme=dark] select{background:#151b2e;color:var(--ink);border-color:var(--line)}
@@ -133,9 +133,9 @@ header.top .back ~ .tgl{inset-inline-end:56px!important}
 [data-theme=dark] .feat .lbl{background:#1c2542;color:#cdd8ff}
 [data-theme=dark] .tag{background:rgba(21,27,46,.92);color:#cdd8ff}
 [data-theme=dark] .tabbar a.on{background:#3b5bd6;color:#fff}
-.logo{width:26px;height:26px;border-radius:8px;margin-inline-end:9px;box-shadow:0 1px 6px rgba(0,0,0,.25)}
-.lockup{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 4px 16px rgba(20,30,60,.08)}
-.lockup img{width:88px;height:88px;border-radius:22px;box-shadow:0 6px 18px rgba(20,30,60,.18)}
+.logo{height:34px;width:auto;margin-inline-end:9px}
+.lockup{display:flex;justify-content:center;align-items:center;gap:14px;background:var(--card);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 4px 16px rgba(20,30,60,.08)}
+.lockup img{width:100%;max-width:320px;height:auto;border-radius:22px;box-shadow:0 6px 18px rgba(20,30,60,.18)}
 .lockup .lname{display:flex;flex-direction:column;gap:2px}
 .lockup .lname b{font-size:19px;color:var(--ink)}
 .lockup .lname span{color:var(--gold);font-weight:700;letter-spacing:1.5px;font-size:15px}

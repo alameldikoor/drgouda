@@ -10,7 +10,7 @@ const fs=require('fs'),path=require('path');
 const CHANNEL='UCUrDUobVuaIYkz-HN8ZhafA';
 const UA={'user-agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36'};
 const src=fs.readFileSync(path.join(__dirname,'data.js'),'utf8');
-const SERIES=eval(src.match(/const SERIES\s*=\s*(\[[\s\S]*\])\s*;?\s*$/)[1]);
+const SERIES=eval(src.match(/const SERIES\s*=\s*(\[[\s\S]*?\])\s*;\s*(?:\n\s*)?const SHORTS/)[1]);
 const known=new Set();SERIES.forEach(s=>s.lessons.forEach(l=>known.add(l.v)));
 const shm=src.match(/const SHORTS=(\[[\s\S]*?\]);/);
 if(shm)JSON.parse(shm[1]).forEach(a=>known.add(a[0]));

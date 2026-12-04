@@ -6,7 +6,7 @@ const FAV=()=>LS.g('fav',[]);
 const isFav=(s,n)=>FAV().some(x=>x.s===s&&x.n===n);
 function toggleFav(o){const a=FAV().filter(x=>!(x.s===o.s&&x.n===o.n));if(a.length===FAV().length)a.push(o);LS.s('fav',a);return a.some(x=>x.s===o.s&&x.n===o.n)}
 function toast(m){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2000)}
-function applyTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('dg_theme',t)}catch(e){}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0b1230':'#1f3a9a'}
+function applyTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('dg_theme',t)}catch(e){}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#060d2e':'#0a1850'}
 function curTheme(){return document.documentElement.dataset.theme==='dark'?'dark':'light'}
 const q=new URLSearchParams(location.search);
 if(typeof SHORTS!=='undefined'&&SHORTS.length)SERIES.push({id:'shorts',title:'شورتس ومقاطع قصيرة',cat:'مقاطع قصيرة',desc:'مقاطع قصيرة من قناة الدكتور غير الموجودة داخل قوائم التشغيل. كل مقطع يفتح على يوتيوب.',lessons:SHORTS.map(a=>({v:a[0],t:a[1]}))});
@@ -43,7 +43,7 @@ function chrome(){
  const cur=p==='home'?'home':(p==='list'?(location.hash==='#search'?'search':'lib'):(p==='about'?'more':''));
  const t=document.body.dataset.title||'DrGouda';
  const back=(p==='series'||p==='lesson')?`<a class="back" href="javascript:history.back()" aria-label="رجوع">${ICON.back}</a>`:'';
- const hd=`<header class="top"><div class="bar"><button class="menu" id="mb" aria-label="القائمة">${ICON.menu}</button><img class="logo" src="icon-192.png" alt="" width="26" height="26"><span class="ttl">${E(t)}</span>${back}<button class="menu tgl" id="tb" aria-label="الوضع الليلي">${curTheme()==='dark'?ICON.sun:ICON.moon}</button></div></header>
+ const hd=`<header class="top"><div class="bar"><button class="menu" id="mb" aria-label="القائمة">${ICON.menu}</button><img class="logo" src="logo-header.png" alt="د. محمد جودة" height="34"><span class="ttl">${E(t)}</span>${back}<button class="menu tgl" id="tb" aria-label="الوضع الليلي">${curTheme()==='dark'?ICON.sun:ICON.moon}</button></div></header>
  <div class="menu-panel" id="mp"><div class="sheet"><h3>DrGouda</h3>
  <a class="item" href="index.html">${ICON.home} الرئيسية</a>
  <a class="item" href="series-list.html">${ICON.lib} كل السلاسل</a>
