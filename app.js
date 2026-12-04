@@ -62,7 +62,7 @@ function chrome(){
  const mdBtn=document.getElementById('mdark');if(mdBtn)mdBtn.addEventListener('click',flip);
  document.getElementById('mp').addEventListener('click',e=>{if(e.target.id==='mp')e.target.classList.remove('on')});
 }
-function foot(){return `<div class="wrap"><p class="footnote">الموقع الرسمي لدروس الدكتور محمد جودة</p></div>`}
+function foot(){return `<div class="wrap"><p class="footnote">الموقع الرسمي لدروس الدكتور محمد جودة</p><p class="footnote vc" hidden>عدد الزيارات: <b class="vn"></b></p></div>`}
 function card(s){const v=s.lessons.length?s.lessons[0].v:'';const d=s.lessons.length?durOf(v):'';
  return `<a class="sc" href="series.html?s=${s.id}"><div class="thumb">${thumb(v)}<span class="tag">${E(s.cat)}</span>${d?`<span class="dur">${d}</span>`:''}</div><div class="body"><b>${E(s.title)}</b><small>${cnt(s)}</small></div></a>`}
 function vcard(s,i){const l=s.lessons[i||0];const v=l?l.v:'';const d=durOf(v);
@@ -191,3 +191,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   LS.s('recent',[{s:s.id,n:n,t:l.t,v:l.v,ts:Date.now()},...rec.filter(x=>!(x.s===s.id&&x.n===n))].slice(0,20));
  }
 });
+
+/* visitor counter: one hit per browser session, silent on failure, no personal data */
+(function(){const B='https://abacus.jasoncameron.dev/',P='alameldikoor-drgouda/visits';
+function show(n){document.querySelectorAll('.vc').forEach(e=>{const b=e.querySelector('.vn');if(b)b.textContent=Number(n).toLocaleString('en-US');e.hidden=false})}
+async function run(){try{let seen=false;try{seen=sessionStorage.getItem('dg_hit')==='1'}catch(e){}
+const r=await fetch(B+(seen?'get/':'hit/')+P);if(!r.ok)return;const j=await r.json();if(typeof j.value!=='number')return;
+if(!seen){try{sessionStorage.setItem('dg_hit','1')}catch(e){}}show(j.value)}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(run,300));else setTimeout(run,300)})();
