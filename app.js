@@ -40,7 +40,7 @@ function dailyLesson(){
 }
 function chrome(){
  const p=document.body.dataset.page;
- const cur=p==='home'?'home':(p==='list'?(location.hash==='#search'?'search':'lib'):(p==='about'?'more':''));
+ const cur=p==='home'?'home':(p==='list'?(location.hash==='#search'?'search':'lib'):((p==='about'||p==='tasbeeh')?'more':''));
  const t=document.body.dataset.title||'DrGouda';
  const back=(p==='series'||p==='lesson')?`<a class="back" href="javascript:history.back()" aria-label="رجوع">${ICON.back}</a>`:'';
  const hd=`<header class="top"><div class="bar"><button class="menu" id="mb" aria-label="القائمة">${ICON.menu}</button><img class="logo" src="logo-header.png" alt="د. محمد جودة" height="34"><span class="ttl">${E(t)}</span>${back}<button class="menu tgl" id="tb" aria-label="الوضع الليلي">${curTheme()==='dark'?ICON.sun:ICON.moon}</button></div></header>
@@ -49,6 +49,7 @@ function chrome(){
  <a class="item" href="series-list.html">${ICON.lib} كل السلاسل</a>
  <a class="item" href="series-list.html#search">${ICON.search} البحث</a>
  <a class="item" href="series-list.html?fav=1">${ICON.star} المفضلة</a>
+ <a class="item" href="tasbeeh.html">${ICON.more} المسبحة</a>
  <a class="item" href="about.html">${ICON.more} عن الموقع والتثبيت</a>
  <button class="item" id="mdark" style="width:100%;background:none;border:0;border-bottom:1px solid var(--line);font:inherit;color:inherit;text-align:start;cursor:pointer">${curTheme()==='dark'?ICON.sun:ICON.moon} ${curTheme()==='dark'?'الوضع النهاري':'الوضع الليلي'}</button>
  <div class="acc">حسابات الدكتور الرسمية (خارج الموقع):<br><a href="https://youtube.com/@drmohamadgoda" target="_blank" rel="noopener">يوتيوب</a> · <a href="https://drmohamadgoda.sarhne.com" target="_blank" rel="noopener">صراحة</a> · <a href="https://t.me/DrMohamadGoda" target="_blank" rel="noopener">تليجرام</a> · <a href="https://www.facebook.com/DrMohamadGodaOfficialPage/storefront?entry=pinned_comment" target="_blank" rel="noopener">فيسبوك</a> · <a href="https://on.soundcloud.com/IGvdOEbmjdL87Dgc7v" target="_blank" rel="noopener">ساوند كلاود</a></div>
