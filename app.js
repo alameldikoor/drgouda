@@ -1,5 +1,6 @@
 const $=s=>document.querySelector(s);
 const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+try{if(localStorage.getItem('dg_theme')==='dark'){document.documentElement.dataset.theme='dark';var _m=document.querySelector('meta[name=theme-color]');if(_m)_m.content='#0b1230'}}catch(e){}
 const LS={g(k,d){try{const v=JSON.parse(localStorage.getItem('dg_'+k));return v==null?d:v}catch(e){return d}},s(k,v){try{localStorage.setItem('dg_'+k,JSON.stringify(v))}catch(e){}}};
 const FAV=()=>LS.g('fav',[]);
 const isFav=(s,n)=>FAV().some(x=>x.s===s&&x.n===n);
