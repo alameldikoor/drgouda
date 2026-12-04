@@ -90,11 +90,12 @@ setInterval(tick,30000);
 /* ---------- الإعدادات في صفحة المزيد ---------- */
 function bindSettings(){
   var box=document.getElementById('dk-settings');if(!box)return;
-  var a=box.querySelector('#dk-ayah'),r=box.querySelector('#dk-rem'),m=box.querySelector('#dk-mins'),t=box.querySelector('#dk-test');
-  a.checked=!!S.ayah;r.checked=!!S.rem;m.value=String(S.mins);m.disabled=!S.rem;
+  var a=box.querySelector('#dk-ayah'),r=box.querySelector('#dk-rem'),chips=box.querySelectorAll('#dk-chips button'),it=box.querySelector('#dk-int'),t=document.getElementById('dk-test');
+  function paint(){for(var i=0;i<chips.length;i++)chips[i].classList.toggle('on',parseInt(chips[i].getAttribute('data-m'),10)===S.mins);it.classList.toggle('off',!S.rem)}
+  a.checked=!!S.ayah;r.checked=!!S.rem;paint();
   a.addEventListener('change',function(){S.ayah=a.checked;set('ayah',S.ayah)});
-  r.addEventListener('change',function(){S.rem=r.checked;set('rem',S.rem);m.disabled=!S.rem;if(S.rem)set('lt',Date.now())});
-  m.addEventListener('change',function(){S.mins=parseInt(m.value,10)||10;set('mins',S.mins);set('lt',Date.now())});
+  r.addEventListener('change',function(){S.rem=r.checked;set('rem',S.rem);if(S.rem)set('lt',Date.now());paint()});
+  for(var i=0;i<chips.length;i++)chips[i].addEventListener('click',function(){if(!S.rem)return;S.mins=parseInt(this.getAttribute('data-m'),10)||10;set('mins',S.mins);set('lt',Date.now());paint()});
   if(t)t.addEventListener('click',function(){showAyah()});
 }
 
