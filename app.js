@@ -62,7 +62,7 @@ function chrome(){
  const mdBtn=document.getElementById('mdark');if(mdBtn)mdBtn.addEventListener('click',flip);
  document.getElementById('mp').addEventListener('click',e=>{if(e.target.id==='mp')e.target.classList.remove('on')});
 }
-function foot(){return `<div class="wrap"><p class="footnote">موقع غير رسمي لتجميع دروس الدكتور محمد جودة</p></div>`}
+function foot(){return `<div class="wrap"><p class="footnote">الموقع الرسمي لدروس الدكتور محمد جودة</p></div>`}
 function card(s){const v=s.lessons.length?s.lessons[0].v:'';const d=s.lessons.length?durOf(v):'';
  return `<a class="sc" href="series.html?s=${s.id}"><div class="thumb">${thumb(v)}<span class="tag">${E(s.cat)}</span>${d?`<span class="dur">${d}</span>`:''}</div><div class="body"><b>${E(s.title)}</b><small>${cnt(s)}</small></div></a>`}
 function vcard(s,i){const l=s.lessons[i||0];const v=l?l.v:'';const d=durOf(v);
@@ -75,6 +75,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(!document.querySelector('link[rel=icon]')){const f=document.createElement('link');f.rel='icon';f.type='image/png';f.href='icon-192.png';document.head.appendChild(f);const a=document.createElement('link');a.rel='apple-touch-icon';a.href='icon-192.png';document.head.appendChild(a);}
  if(!document.querySelector('link[rel=manifest]')){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l);}
  chrome();
+ const ftEl=document.getElementById('ft');if(ftEl)ftEl.innerHTML=foot();
  const p=document.body.dataset.page;
  if(p==='home'){
   const dl=dailyLesson();
