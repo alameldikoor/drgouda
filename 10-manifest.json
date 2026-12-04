@@ -1,0 +1,17 @@
+{
+  "name": "DrGouda — دروس الدكتور محمد جودة",
+  "short_name": "DrGouda",
+  "description": "فهرس غير رسمي لدروس ومحاضرات الدكتور محمد جودة: قوائم تشغيل يوتيوب وسلاسل صوتية من الطريق إلى الله.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8f5ee",
+  "theme_color": "#0d4a3f",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
