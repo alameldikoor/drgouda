@@ -17,6 +17,26 @@ const cnt=s=>{const p=[];if(s.lessons.length)p.push(s.lessons.length+(s.id==='sh
 const durOf=v=>(typeof DUR!=='undefined'&&DUR[v])?DUR[v]:'';
 const thumb=v=>v?`<img src="https://i.ytimg.com/vi/${v}/mqdefault.jpg" alt="" loading="lazy" decoding="async">`:'';
 const thumbBig=v=>v?`<img src="https://i.ytimg.com/vi/${v}/hq720.jpg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v}/mqdefault.jpg'">`:'';
+function coverArt(s){
+ const t=String(s.title||''),words=t.split(/\s+/).filter(Boolean);
+ const rtl=/[\u0600-\u06FF]/.test(t);
+ let lines=[];
+ if(words.length){
+  const max=t.length>34?17:(t.length>26?20:26);
+  let cur='';
+  words.forEach(function(w){if(!cur)cur=w;else if((cur+' '+w).length<=max)cur+=' '+w;else{lines.push(cur);cur=w}});
+  if(cur)lines.push(cur);
+  if(lines.length>2){const mid=Math.ceil(words.length/2);lines=[words.slice(0,mid).join(' '),words.slice(mid).join(' ')]}
+ }
+ const longest=lines.reduce(function(a,l){return Math.max(a,l.length)},0);
+ const fs=longest>22?16:(longest>18?19:(longest>14?22:26));
+ const lh=Math.round(fs*1.5);
+ const startY=lines.length>1?84:96;
+ const g=[[100,0],[0,0],[100,100],[0,100]][(s.id||'').replace(/\D/g,'')%4]||[100,0];
+ const id='c'+String(s.id||'x').replace(/[^a-z0-9]/gi,'');
+ const txt=lines.map(function(l,k){return `<text x="160" y="${startY+k*lh}" text-anchor="middle" direction="${rtl?'rtl':'ltr'}" font-family="'Segoe UI',Tahoma,'Noto Naskh Arabic',Arial,sans-serif" font-size="${fs}" font-weight="700" fill="#ffffff">${E(l)}</text>`}).join('');
+ return `<svg class="cvr" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${E(t)}"><defs><linearGradient id="bg${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1850"/><stop offset="1" stop-color="#1d2f6d"/></linearGradient><radialGradient id="gl${id}" cx="${g[0]}%" cy="${g[1]}%" r="78%"><stop offset="0" stop-color="#c9a24b" stop-opacity=".34"/><stop offset="1" stop-color="#c9a24b" stop-opacity="0"/></radialGradient></defs><rect width="320" height="180" fill="url(#bg${id})"/><rect width="320" height="180" fill="url(#gl${id})"/>${txt}<rect x="140" y="${startY+(lines.length-1)*lh+14}" width="40" height="2.4" rx="1.2" fill="#c9a24b"/></svg>`;
+}
 const ICON={
  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg>',
  lib:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h5v13H4z"/><path d="M11.5 5.5h4V18h-4z"/><path d="M18 6l2.5-.6 2 12.6"/></svg>',
@@ -76,7 +96,7 @@ function chrome(){
 }
 function foot(){return `<div class="wrap"><p class="footnote">الموقع الرسمي لدروس الدكتور محمد جودة</p><p class="footnote vc" hidden>عدد الزيارات: <b class="vn"></b></p></div>`}
 function card(s){const v=s.lessons.length?s.lessons[0].v:'';const d=s.lessons.length?durOf(v):'';
- return `<a class="sc" href="series.html?s=${s.id}"><div class="thumb">${thumb(v)}<span class="tag">${E(s.cat)}</span>${d?`<span class="dur">${d}</span>`:''}</div><div class="body"><b>${E(s.title)}</b><small>${cnt(s)}</small></div></a>`}
+ return `<a class="sc" href="series.html?s=${s.id}"><div class="thumb">${v?thumb(v):coverArt(s)}<span class="tag">${E(s.cat)}</span>${d?`<span class="dur">${d}</span>`:''}</div><div class="body"><b>${E(s.title)}</b><small>${cnt(s)}</small></div></a>`}
 function vcard(s,i){const l=s.lessons[i||0];const v=l?l.v:'';const d=durOf(v);
  return `<a class="vcard" href="lesson.html?s=${s.id}&n=${(i||0)+1}"><div class="thumb">${thumb(v)}${d?`<span class="dur">${d}</span>`:''}</div><div class="body"><b>${E(l?l.t:s.title)}</b><small>${E(s.title)}</small></div></a>`}
 function acard(s){return `<a class="vcard" href="series.html?s=${s.id}#audio"><div class="thumb acover"><span class="circle">${ICON.sound}</span></div><div class="body"><b>${E(s.title)}</b><small>${s.au.length} مادة صوتية</small></div></a>`}
