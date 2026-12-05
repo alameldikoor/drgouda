@@ -36,6 +36,35 @@ header.top .back{position:absolute;inset-inline-end:8px;top:8px;width:40px;heigh
 .menu-panel .sep{height:1px;background:var(--line);margin:10px 10px}
 .menu-panel .acc{margin-top:auto;padding:14px 10px 0;border-top:1px solid var(--line);font-size:13px;color:var(--mut);line-height:1.9}
 .menu-panel .acc a{color:var(--navy);font-weight:700}
+.bio-hero{margin:18px 0 4px;padding:26px 20px 22px;border-radius:22px;background:linear-gradient(160deg,#0a1850,#16265e 62%,#1d2f6d);color:#fff;position:relative;overflow:hidden;box-shadow:0 10px 26px rgba(10,24,80,.18)}
+.bio-hero::after{content:"";position:absolute;inset-inline-end:-60px;top:-70px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,75,.45),transparent 68%)}
+.bio-kicker{display:inline-block;font-size:12px;font-weight:700;color:#ecdcb4;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:3px 12px}
+.bio-hero h1{margin:12px 0 10px;font-size:22px;line-height:1.45;font-weight:800;color:#fff}
+.bio-roles{display:flex;align-items:center;gap:10px;margin:0;font-size:14px;color:#dbe3ff}
+.bio-roles i{width:4px;height:4px;border-radius:50%;background:var(--gold);display:block}
+.bio-chips{display:grid;gap:10px;margin-top:14px}
+.bio-chip{display:flex;align-items:flex-start;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 3px 12px rgba(20,30,60,.05)}
+.bio-chip svg{flex:0 0 20px;width:20px;height:20px;color:var(--gold);margin-top:2px}
+.bio-chip small{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+.bio-chip b{display:block;font-size:14px;line-height:1.6;font-weight:700}
+.card.pcard.bio{padding:2px 16px}
+.card.pcard.bio p{margin:12px 0;line-height:1.95;font-size:14px}
+.bio-tl{list-style:none;margin:12px 0 4px;padding:0}
+.bio-tl li{position:relative;padding-inline-start:30px;padding-bottom:16px}
+.bio-tl li:last-child{padding-bottom:2px}
+.bio-tl li::before{content:"";position:absolute;inset-inline-start:7px;top:22px;bottom:0;width:2px;background:linear-gradient(var(--gold),var(--line))}
+.bio-tl li:last-child::before{display:none}
+.bio-tl .dot{position:absolute;inset-inline-start:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--card);border:2px solid var(--gold)}
+.bio-tl b{display:block;font-size:14px;line-height:1.6}
+.bio-tl small{color:var(--mut);font-size:13px}
+.bio-ijaza{margin:16px 0 4px;padding:16px 16px 4px;border-radius:18px;border:1px solid rgba(201,162,75,.55);background:linear-gradient(180deg,rgba(201,162,75,.12),rgba(201,162,75,.03))}
+.bio-ijaza .ij-hd{display:flex;align-items:center;gap:9px;color:var(--navy);font-weight:800;font-size:14px;margin-bottom:6px}
+.bio-ijaza .ij-hd svg{flex:0 0 19px;width:19px;height:19px;color:var(--gold)}
+.bio-ijaza p{margin:0 0 12px;line-height:1.95;font-size:14px}
+.bio-q{margin:0 0 12px;padding-inline-start:12px;border-inline-start:3px solid var(--gold);font-weight:700}
+[data-theme=dark] .bio-hero{background:linear-gradient(160deg,#0d1636,#16224d 62%,#1b2a5c)}
+[data-theme=dark] .bio-ijaza{background:linear-gradient(180deg,rgba(217,178,95,.14),rgba(217,178,95,.04))}
+[data-theme=dark] .bio-ijaza .ij-hd{color:#cdd8ff}
 /* sections */
 h2.sec{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px;font-size:17px;color:var(--navy)}
 h2.sec a{font-size:13px;font-weight:700;color:var(--navy);opacity:.85;white-space:nowrap}
