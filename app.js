@@ -22,6 +22,8 @@ const ICON={
  lib:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h5v13H4z"/><path d="M11.5 5.5h4V18h-4z"/><path d="M18 6l2.5-.6 2 12.6"/></svg>',
  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>',
  more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/></svg>',
+ beads:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="4" r="1.7"/><circle cx="17.7" cy="6.3" r="1.7"/><circle cx="20" cy="12" r="1.7"/><circle cx="17.7" cy="17.7" r="1.7"/><circle cx="12" cy="20" r="1.7"/><circle cx="6.3" cy="17.7" r="1.7"/><circle cx="4" cy="12" r="1.7"/><circle cx="6.3" cy="6.3" r="1.7"/></svg>',
+ info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.2v5"/><circle cx="12" cy="7.9" r="1.15" fill="currentColor" stroke="none"/></svg>',
  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
@@ -43,22 +45,29 @@ function chrome(){
  const cur=p==='home'?'home':(p==='list'?(location.hash==='#search'?'search':'lib'):((p==='about'||p==='tasbeeh')?'more':''));
  const t=document.body.dataset.title||'DrGouda';
  const back=(p==='series'||p==='lesson')?`<a class="back" href="javascript:history.back()" aria-label="رجوع">${ICON.back}</a>`:'';
+ const dcur=p==='home'?'home':(p==='list'?(q.get('fav')==='1'?'fav':(location.hash==='#search'?'search':'lib')):(p==='about'?'about':(p==='tasbeeh'?'tasbeeh':'')));
+ const mi=(k,h,ic,lb)=>`<a class="item${dcur===k?' on':''}" href="${h}"${dcur===k?' aria-current="page"':''}>${ICON[ic]}<span>${lb}</span></a>`;
+ const dark=curTheme()==='dark';
  const hd=`<header class="top"><div class="bar"><button class="menu" id="mb" aria-label="القائمة">${ICON.menu}</button><img class="logo" src="logo-header.png" alt="د. محمد جودة" height="34"><span class="ttl">${E(t)}</span>${back}<button class="menu tgl" id="tb" aria-label="الوضع الليلي">${curTheme()==='dark'?ICON.sun:ICON.moon}</button></div></header>
- <div class="menu-panel" id="mp"><div class="sheet"><h3>DrGouda</h3>
- <a class="item" href="index.html">${ICON.home} الرئيسية</a>
- <a class="item" href="series-list.html">${ICON.lib} كل السلاسل</a>
- <a class="item" href="series-list.html#search">${ICON.search} البحث</a>
- <a class="item" href="series-list.html?fav=1">${ICON.star} المفضلة</a>
- <a class="item" href="tasbeeh.html">${ICON.more} المسبحة</a>
- <a class="item" href="about.html">${ICON.more} عن الموقع والتثبيت</a>
- <button class="item" id="mdark" style="width:100%;background:none;border:0;border-bottom:1px solid var(--line);font:inherit;color:inherit;text-align:start;cursor:pointer">${curTheme()==='dark'?ICON.sun:ICON.moon} ${curTheme()==='dark'?'الوضع النهاري':'الوضع الليلي'}</button>
+ <div class="menu-panel" id="mp"><div class="sheet">
+ <div class="sheet-hd"><h3>DrGouda</h3></div>
+ <nav class="mnav">
+ ${mi('home','index.html','home','الرئيسية')}
+ ${mi('lib','series-list.html','lib','كل السلاسل')}
+ ${mi('search','series-list.html#search','search','البحث')}
+ ${mi('fav','series-list.html?fav=1','star','المفضلة')}
+ ${mi('tasbeeh','tasbeeh.html','beads','المسبحة')}
+ ${mi('about','about.html','info','عن الموقع والتثبيت')}
+ <div class="sep"></div>
+ <button class="item" id="mdark" type="button">${dark?ICON.sun:ICON.moon}<span>${dark?'الوضع النهاري':'الوضع الليلي'}</span></button>
+ </nav>
  <div class="acc">حسابات الدكتور الرسمية (خارج الموقع):<br><a href="https://youtube.com/@drmohamadgoda" target="_blank" rel="noopener">يوتيوب</a> · <a href="https://drmohamadgoda.sarhne.com" target="_blank" rel="noopener">صراحة</a> · <a href="https://t.me/DrMohamadGoda" target="_blank" rel="noopener">تليجرام</a> · <a href="https://www.facebook.com/DrMohamadGodaOfficialPage/storefront?entry=pinned_comment" target="_blank" rel="noopener">فيسبوك</a> · <a href="https://on.soundcloud.com/IGvdOEbmjdL87Dgc7v" target="_blank" rel="noopener">ساوند كلاود</a></div>
  </div></div>`;
  const tb=`<nav class="tabbar">${TABS.map(([h,l,ic,k])=>`<a href="${h}" class="${cur===k?'on':''}">${ICON[ic]}<span>${l}</span></a>`).join('')}</nav>`;
  document.body.insertAdjacentHTML('afterbegin',hd);
  document.body.insertAdjacentHTML('beforeend',tb);
  document.getElementById('mb').addEventListener('click',()=>document.getElementById('mp').classList.add('on'));
- const flip=()=>{const n=curTheme()==='dark'?'light':'dark';applyTheme(n);const b=document.getElementById('tb');if(b)b.innerHTML=n==='dark'?ICON.sun:ICON.moon;const d=document.getElementById('mdark');if(d)d.innerHTML=(n==='dark'?ICON.sun+' الوضع النهاري':ICON.moon+' الوضع الليلي');toast(n==='dark'?'الوضع الليلي اتفعّل':'رجعنا للوضع النهاري')};
+ const flip=()=>{const n=curTheme()==='dark'?'light':'dark';applyTheme(n);const b=document.getElementById('tb');if(b)b.innerHTML=n==='dark'?ICON.sun:ICON.moon;const d=document.getElementById('mdark');if(d)d.innerHTML=(n==='dark'?ICON.sun:ICON.moon)+'<span>'+(n==='dark'?'الوضع النهاري':'الوضع الليلي')+'</span>';toast(n==='dark'?'الوضع الليلي اتفعّل':'رجعنا للوضع النهاري')};
  const tbBtn=document.getElementById('tb');if(tbBtn)tbBtn.addEventListener('click',flip);
  const mdBtn=document.getElementById('mdark');if(mdBtn)mdBtn.addEventListener('click',flip);
  document.getElementById('mp').addEventListener('click',e=>{if(e.target.id==='mp')e.target.classList.remove('on')});
