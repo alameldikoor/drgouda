@@ -97,6 +97,7 @@ h2.sec a{font-size:13px;font-weight:700;color:var(--navy);opacity:.85;white-spac
 .sc{background:var(--card);border-radius:16px;box-shadow:0 4px 16px rgba(20,30,60,.09);overflow:hidden;display:block}
 .sc .thumb{display:block;position:relative;aspect-ratio:16/9;background:#0b1230;overflow:hidden}
 .sc .thumb img{width:100%;height:100%;object-fit:cover}
+.sc .thumb .cvr{display:block;width:100%;height:100%}
 .sc .body{display:block;padding:10px 12px 12px}
 .sc b{display:block;font-size:14px;line-height:1.45;height:2.9em;overflow:hidden}
 .sc small{color:var(--mut);font-size:12px}
