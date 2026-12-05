@@ -24,6 +24,7 @@ const ICON={
  more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/></svg>',
  beads:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="4" r="1.7"/><circle cx="17.7" cy="6.3" r="1.7"/><circle cx="20" cy="12" r="1.7"/><circle cx="17.7" cy="17.7" r="1.7"/><circle cx="12" cy="20" r="1.7"/><circle cx="6.3" cy="17.7" r="1.7"/><circle cx="4" cy="12" r="1.7"/><circle cx="6.3" cy="6.3" r="1.7"/></svg>',
  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.2v5"/><circle cx="12" cy="7.9" r="1.15" fill="currentColor" stroke="none"/></svg>',
+ person:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20c.6-3.5 3.6-5.6 7.2-5.6s6.6 2.1 7.2 5.6"/></svg>',
  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
@@ -45,7 +46,7 @@ function chrome(){
  const cur=p==='home'?'home':(p==='list'?(location.hash==='#search'?'search':'lib'):((p==='about'||p==='tasbeeh')?'more':''));
  const t=document.body.dataset.title||'DrGouda';
  const back=(p==='series'||p==='lesson')?`<a class="back" href="javascript:history.back()" aria-label="رجوع">${ICON.back}</a>`:'';
- const dcur=p==='home'?'home':(p==='list'?(q.get('fav')==='1'?'fav':(location.hash==='#search'?'search':'lib')):(p==='about'?'about':(p==='tasbeeh'?'tasbeeh':'')));
+ const dcur=p==='home'?'home':(p==='list'?(q.get('fav')==='1'?'fav':(location.hash==='#search'?'search':'lib')):(p==='about'?'about':(p==='tasbeeh'?'tasbeeh':(p==='doctor'?'doctor':''))));
  const mi=(k,h,ic,lb)=>`<a class="item${dcur===k?' on':''}" href="${h}"${dcur===k?' aria-current="page"':''}>${ICON[ic]}<span>${lb}</span></a>`;
  const dark=curTheme()==='dark';
  const hd=`<header class="top"><div class="bar"><button class="menu" id="mb" aria-label="القائمة">${ICON.menu}</button><img class="logo" src="logo-header.png" alt="د. محمد جودة" height="34"><span class="ttl">${E(t)}</span>${back}<button class="menu tgl" id="tb" aria-label="الوضع الليلي">${curTheme()==='dark'?ICON.sun:ICON.moon}</button></div></header>
@@ -57,6 +58,7 @@ function chrome(){
  ${mi('search','series-list.html#search','search','البحث')}
  ${mi('fav','series-list.html?fav=1','star','المفضلة')}
  ${mi('tasbeeh','tasbeeh.html','beads','المسبحة')}
+ ${mi('doctor','doctor.html','person','عن الدكتور')}
  ${mi('about','about.html','info','عن الموقع والتثبيت')}
  <div class="sep"></div>
  <button class="item" id="mdark" type="button">${dark?ICON.sun:ICON.moon}<span>${dark?'الوضع النهاري':'الوضع الليلي'}</span></button>
